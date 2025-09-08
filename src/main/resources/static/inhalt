@@ -1,0 +1,23 @@
+HASTAHANE UYGULAMASI
+
+Entityler :
+patient - patientdetail onoto one // patient - doctor many to many // doctor - asistent(nurse) one to many
+
+*@Transactional olunca ne oluyor - olmayınca hata alınan bir durum göstere bilirsin önemi
+Anlasılır - kesin
+
+*QueryMethods --- kesin olsun-- generate olan queryi de göster
+
+*Optional return type göster -
+
+Belki Named Query vs normal query  - ama ben named query olayını beğenmiyorum enety de query olması çirkin bence
+
+* Paging ekle - belki bide sorting Pagable -kesin
+
+@MappedSuperClass - kesin
+
+Database relationship mappingi kur one to many  - many to many. // Relationship Direction // Cascade Operations - kesin
+
+Fetch Type eager - lazy  - n + 1 e değin - kesin
+
+Entitylerde bölüm 19 daki gibi validasyonlar kullanabilirsin. -kesin
