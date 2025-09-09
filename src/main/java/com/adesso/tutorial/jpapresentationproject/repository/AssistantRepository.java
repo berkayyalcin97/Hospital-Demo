@@ -5,10 +5,13 @@ import org.springframework.stereotype.Repository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
+import java.util.Optional;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Assistant;
+import jakarta.persistence.LockModeType;
 
 @Repository
 public interface AssistantRepository extends JpaRepository<Assistant, Long> {
@@ -25,5 +28,10 @@ public interface AssistantRepository extends JpaRepository<Assistant, Long> {
     // Paging methods
 
     Page<Assistant> findByTitle(String title, Pageable pageable);
+
+//locing
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT a FROM Assistant a WHERE a.id = :id")
+    Optional<Assistant> findByIdWithLock(@Param("id") Long id);
 
 }

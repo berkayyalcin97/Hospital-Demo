@@ -1,8 +1,3 @@
--- V1__initial_schema.sql
--- Initial schema creation for Hospital Management System
--- This migration creates all the necessary tables for doctors, assistants, patients, and patient details
-
--- Create patient_details table first (referenced by patients)
 CREATE TABLE patient_details (
                                  id BIGINT AUTO_INCREMENT PRIMARY KEY,
                                  medical_history TEXT,
@@ -11,7 +6,6 @@ CREATE TABLE patient_details (
                                  notes VARCHAR(1000)
 );
 
--- Create doctors table
 CREATE TABLE doctors (
                          id BIGINT AUTO_INCREMENT PRIMARY KEY,
                          first_name VARCHAR(20) NOT NULL,
@@ -27,7 +21,6 @@ CREATE TABLE doctors (
                          is_available BOOLEAN DEFAULT TRUE
 );
 
--- Create patients table
 CREATE TABLE patients (
                           id BIGINT AUTO_INCREMENT PRIMARY KEY,
                           first_name VARCHAR(20) NOT NULL,
@@ -43,7 +36,6 @@ CREATE TABLE patients (
                           FOREIGN KEY (patient_detail_id) REFERENCES patient_details(id) ON DELETE CASCADE
 );
 
--- Create assistants table
 CREATE TABLE assistants (
                             id BIGINT AUTO_INCREMENT PRIMARY KEY,
                             first_name VARCHAR(20) NOT NULL,
@@ -61,7 +53,6 @@ CREATE TABLE assistants (
                             FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL
 );
 
--- Create junction table for doctor-patient many-to-many relationship
 CREATE TABLE doctor_patient (
                                 doctor_id BIGINT NOT NULL,
                                 patient_id BIGINT NOT NULL,
@@ -70,7 +61,6 @@ CREATE TABLE doctor_patient (
                                 FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE CASCADE
 );
 
--- Add indexes for better performance
 CREATE INDEX idx_doctors_specialization ON doctors(specialization);
 CREATE INDEX idx_doctors_department ON doctors(department);
 CREATE INDEX idx_patients_birth_date ON patients(birth_date);

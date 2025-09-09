@@ -92,4 +92,14 @@ public class PatientController {
     public ResponseEntity<List<Patient>> findByBirthYear(@PathVariable int year) {
         return ResponseEntity.ok(patientService.findPatientsByBirthYear(year));
     }
+
+    //dynamic search
+    @GetMapping("/search")
+    public ResponseEntity<List<Patient>> searchPatientsByName(
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName) {
+        List<Patient> patients = patientService.searchPatientsByName(firstName, lastName);
+        return ResponseEntity.ok(patients);
+    }
+
 }

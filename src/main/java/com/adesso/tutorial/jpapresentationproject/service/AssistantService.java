@@ -100,4 +100,33 @@ public class AssistantService {
         return assistantRepository.findByTitle(title, pageable);
     }
 
+    //locking - all in this way we locked all operation because ve made our method Transactional
+    @Transactional
+    public Assistant increaseSalary(Long assistantId, Double increaseAmount) {
+
+        // begin of locking
+        Optional<Assistant> assistantOpt = assistantRepository.findByIdWithLock(assistantId);
+
+        if (!assistantOpt.isPresent()) {
+            throw new RuntimeException("Assistant not found. ID: " + assistantId);
+        }
+        Assistant assistant = assistantOpt.get();
+        Double currentSalary = assistant.getSalary() != null ? assistant.getSalary() : 0.0;
+
+        if (increaseAmount == null || increaseAmount <= 0) {
+            throw new RuntimeException("Incorrect increase amounth");
+        }
+
+        Double newSalary = currentSalary + increaseAmount;
+
+        if (newSalary > 70000.0) {
+            throw new RuntimeException("Cannot increase salary new amouth more than 70k "
+            );
+        }
+        assistant.setSalary(newSalary);
+        return assistantRepository.save(assistant);
+        //end of locking
+    }
+
+
 }

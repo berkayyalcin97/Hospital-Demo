@@ -2,6 +2,8 @@ package com.adesso.tutorial.jpapresentationproject.controller;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -19,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AssistantController {
 
+    private static final Logger logger = LoggerFactory.getLogger(AssistantController.class);
     private final AssistantService assistantService;
 
     //CRUD
@@ -107,5 +110,24 @@ public class AssistantController {
         PageRequest pageable = PageRequest.of(page, size, sort);
 
         return ResponseEntity.ok(assistantService.getAssistantsByTitle(title, pageable));
+    }
+
+    //locking
+    @PutMapping("/{assistantId}/increase-salary")
+    public ResponseEntity<Assistant> increaseSalary(
+            @PathVariable Long assistantId,
+            @RequestParam("amount") Double increaseAmount) {
+        
+        logger.info("Salary increase request - assistant ıd: {}, increase amounth: {} EU", assistantId, increaseAmount);
+        
+        try {
+            Assistant updatedAssistant = assistantService.increaseSalary(assistantId, increaseAmount);
+            logger.info("salary increse successful - assistant ıd: {}, new salary: {} EU",
+                       assistantId, updatedAssistant.getSalary());
+            return ResponseEntity.ok(updatedAssistant);
+        } catch (RuntimeException e) {
+            logger.error("SALARY İNCREASE REQUEST DENİED - Assistant ID: {}, error: {}", assistantId, e.getMessage());
+            throw e;
+        }
     }
 }

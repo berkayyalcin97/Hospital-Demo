@@ -7,6 +7,7 @@ import com.adesso.tutorial.jpapresentationproject.Entity.table.Patient;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.PatientDetail;
 import com.adesso.tutorial.jpapresentationproject.repository.PatientDetailRepository;
 import com.adesso.tutorial.jpapresentationproject.repository.PatientRepository;
+import com.adesso.tutorial.jpapresentationproject.repository.PatientSpecification;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
@@ -74,4 +75,10 @@ public class PatientService {
     public List<Patient> findPatientsByBirthYear(int year) {
         return patientRepository.findPatientsByBirthYear(year);
     }
+
+    //dynamic search
+    public List<Patient> searchPatientsByName(String firstName, String lastName) {
+        return patientRepository.findAll(PatientSpecification.searchByName(firstName, lastName));
+    }
+    
 }
