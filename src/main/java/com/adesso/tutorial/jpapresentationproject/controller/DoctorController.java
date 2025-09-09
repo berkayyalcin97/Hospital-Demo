@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.adesso.tutorial.jpapresentationproject.Entity.dto.CreateDoctorWithAssistantDto;
+import com.adesso.tutorial.jpapresentationproject.Entity.dto.PatientAllergyProjection;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Doctor;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Patient;
 import com.adesso.tutorial.jpapresentationproject.service.DoctorService;
@@ -126,5 +127,14 @@ public class DoctorController {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
         return doctorService.getPatientsByDoctorId(doctorId, pageable);
+    }
+
+    @GetMapping("/{doctorId}/patients/allergy/{allergyName}")
+    public ResponseEntity<List<PatientAllergyProjection>> findPatientsByDoctorAndAllergy(
+            @PathVariable Long doctorId,
+            @PathVariable String allergyName) {
+
+        List<PatientAllergyProjection> patients = doctorService.findPatientsByDoctorIdAndAllergy(doctorId, allergyName);
+        return ResponseEntity.ok(patients);
     }
 }

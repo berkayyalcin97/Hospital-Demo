@@ -13,6 +13,7 @@ import java.util.Optional;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Assistant;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Doctor;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Patient;
+import com.adesso.tutorial.jpapresentationproject.Entity.dto.PatientAllergyProjection;
 import com.adesso.tutorial.jpapresentationproject.repository.DoctorRepository;
 import com.adesso.tutorial.jpapresentationproject.repository.PatientRepository;
 
@@ -118,4 +119,7 @@ public class DoctorService {
         return doctorRepository.findPatientsByDoctorId(doctorId, pageable);
     }
 
+    public List<PatientAllergyProjection> findPatientsByDoctorIdAndAllergy(Long doctorId, String allergyName) {
+        return doctorRepository.findPatientsByDoctorIdAndAllergy(doctorId, allergyName);
+    }
 }

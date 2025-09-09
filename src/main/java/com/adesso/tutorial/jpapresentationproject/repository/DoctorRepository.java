@@ -12,6 +12,7 @@ import java.util.Optional;
 
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Doctor;
 import com.adesso.tutorial.jpapresentationproject.Entity.table.Patient;
+import com.adesso.tutorial.jpapresentationproject.Entity.dto.PatientAllergyProjection;
 
 @Repository
 public interface DoctorRepository extends JpaRepository<Doctor, Long> {
@@ -39,4 +40,26 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
     // Patients by doctorId
     @Query("SELECT p FROM Doctor d JOIN d.patients p WHERE d.id = :doctorId")
     Page<Patient> findPatientsByDoctorId(@Param("doctorId") Long doctorId, Pageable pageable);
+
+    @Query(value = """
+        SELECT 
+            p.id as patientId,
+            p.first_name as firstName,
+            p.last_name as lastName,
+            CONCAT('P-', LPAD(p.id, 6, '0')) as patientNumber,
+            pd.medical_history as medicalHistory,
+            pd.allergies as allergies,
+            CONCAT(d.first_name, ' ', d.last_name) as doctorName,
+            d.specialization as doctorSpecialization
+        FROM patients p
+        INNER JOIN patient_details pd ON p.patient_detail_id = pd.id
+        INNER JOIN doctor_patient dp ON p.id = dp.patient_id
+        INNER JOIN doctors d ON dp.doctor_id = d.id
+        WHERE d.id = :doctorId 
+        AND LOWER(pd.allergies) LIKE LOWER(CONCAT('%', :allergyName, '%'))
+        ORDER BY p.last_name, p.first_name
+        """, nativeQuery = true)
+    List<PatientAllergyProjection> findPatientsByDoctorIdAndAllergy(
+            @Param("doctorId") Long doctorId,
+            @Param("allergyName") String allergyName);
 }
