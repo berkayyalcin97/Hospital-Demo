@@ -29,7 +29,7 @@ public interface AssistantRepository extends JpaRepository<Assistant, Long> {
 
     Page<Assistant> findByTitle(String title, Pageable pageable);
 
-//locing
+    //locing
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM Assistant a WHERE a.id = :id")
     Optional<Assistant> findByIdWithLock(@Param("id") Long id);
